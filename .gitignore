@@ -134,5 +134,5 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# Local design notes, migration plans, and evaluation reports
+# Local project plans, evaluation drafts, and scratch reports
 /docs/

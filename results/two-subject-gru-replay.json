@@ -1,0 +1,201 @@
+{
+  "model": "their-gru_dense_50.h5",
+  "model_sha256": "5f98ce77331a6fca2e5ac1451c6464aacc5e46e93875d8a89fc7c09eaceff615",
+  "dataset": "minecraft-state-final",
+  "recordings": [
+    {
+      "recording": "subjectc-building-1.csv",
+      "sha256": "bb856843eee6e0000ea0417b87fdb50e17cd78ab8bb3a973286718d093ded11b",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjectc-mining-1.csv",
+      "sha256": "487530c9736984b0b5352c72171526270307537a2e6005028379142fa779fb9c",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 57
+    },
+    {
+      "recording": "subjectc-wandering-1.csv",
+      "sha256": "64325d0f6d108362b7451446f3ddb3d3a97057b87e17b3e1ea5c4b60a7460654",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjectd-building-1.csv",
+      "sha256": "d888d85476a34fabbaca4da02830db490c8ad2ea8a2b0be0d8d562d93fea4418",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 54
+    },
+    {
+      "recording": "subjectd-mining-1.csv",
+      "sha256": "ecdc82a93826f309660f22157afcc295596bbddbd4a9b401202d9e6070e6f9f6",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 57
+    },
+    {
+      "recording": "subjectd-wandering-1.csv",
+      "sha256": "1b6fed60ae56e9a6d36555f97ecf1320dfe182787dad6f21f41fe54c2d3cb421",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjecte-building-1.csv",
+      "sha256": "1e763fa80ff6b26aed4ccaba08f7e1f103bc7b5ebf9b021c1668873c4a5ee61a",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjecte-mining-1.csv",
+      "sha256": "9eb240aa8a5d0454118173625182ed676e1c6a1327807d5b9ca10cf393b01ad8",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjecte-wandering-1.csv",
+      "sha256": "81b3457e70fbbd3871ea1e814047aa9d141270513de83b987e78e3114d4611ac",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 54
+    },
+    {
+      "recording": "subjectf-building-1.csv",
+      "sha256": "000f6d3a67cd8b3c01114e41fd8e3fbcd9875c5d1da62ec6a62ce4fe4ac84a5c",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjectf-mining-1.csv",
+      "sha256": "c50d7e4fcb2d7f2c3ba8064d157a677b15ecf782de519f6bc02d878f403f60ab",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 57
+    },
+    {
+      "recording": "subjectf-wandering-1.csv",
+      "sha256": "540f1b94f83eefced4c93cddd2ab8cacaf5cb8dba0d436db734f073000cd56ad",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 58
+    },
+    {
+      "recording": "subjectg-building-1.csv",
+      "sha256": "1389cccf1dc01b36a5fa1238b2bd5b92cda2305d7a63af1dcb9f9206b5e1138e",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjectg-mining-1.csv",
+      "sha256": "6a3b18bc9c996361194058972cac9eb826f1a10fff15c181b52e2c6bceb11137",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 57
+    },
+    {
+      "recording": "subjectg-wandering-1.csv",
+      "sha256": "5e67cdb98aab549d4f81d48175885c48a3c2ea734665339c8d77f512283decf7",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    },
+    {
+      "recording": "subjecth-building-1.csv",
+      "sha256": "dc716d111e3b74fe7e6905cb0271372c752e3bdbd2dc4260113f16e600366e23",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 54
+    },
+    {
+      "recording": "subjecth-mining-1.csv",
+      "sha256": "c90ce5a08552dece3e39f7addba8fee16ba2d6d726a65f38bcce17a6e90e399d",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 54
+    },
+    {
+      "recording": "subjecth-wandering-1.csv",
+      "sha256": "16614c223545d1b62fd51a85c4dff6bae1d5bb0457a06e606e2b25140e365855",
+      "batches": 11,
+      "rows": 88,
+      "skipped_samples": 53
+    }
+  ],
+  "feature_rows": {
+    "actual_classes": [
+      0,
+      1,
+      2
+    ],
+    "predicted_classes": [
+      0,
+      1,
+      2
+    ],
+    "confusion": [
+      [
+        90,
+        203,
+        235
+      ],
+      [
+        32,
+        186,
+        310
+      ],
+      [
+        62,
+        214,
+        252
+      ]
+    ],
+    "correct": 528,
+    "count": 1584,
+    "accuracy": 0.3333333333333333
+  },
+  "batch_decisions": {
+    "actual_classes": [
+      0,
+      1,
+      2
+    ],
+    "predicted_classes": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "confusion": [
+      [
+        9,
+        23,
+        26,
+        8
+      ],
+      [
+        3,
+        18,
+        34,
+        11
+      ],
+      [
+        4,
+        22,
+        24,
+        16
+      ]
+    ],
+    "correct": 51,
+    "count": 198,
+    "accuracy": 0.25757575757575757
+  }
+}

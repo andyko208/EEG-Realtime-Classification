@@ -1,3 +1,6 @@
+Historical training notes. The scores below come from separate experiments.
+For five-second batch results and cohort definitions, see the Results section of ../README.md.
+
 * Issue with all these models is that they are not able to make meaningful classification 
 results when the real-time signal values are stabilized, meaning that they continuously
 make a prediction in one state and never changes
