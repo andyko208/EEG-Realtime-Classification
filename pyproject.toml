@@ -21,6 +21,18 @@ eeg-replay = "eeg_bci.pipeline:main"
 eeg-extract = "eeg_bci.dataset:main"
 eeg-train = "eeg_bci.training:main"
 
+# Preserve the original notebook imports after moving the scripts under research/.
+[tool.setuptools]
+py-modules = [
+    "EEG_feature_extraction",
+    "EEG_feature_extraction_realtime",
+    "EEG_generate_training_matrix",
+    "EEG_generate_training_matrix_realtime",
+    "commands",
+]
+package-dir = {"" = "research/legacy", eeg_bci = "eeg_bci"}
+
 [tool.setuptools.packages.find]
+where = ["."]
 include = ["eeg_bci*"]
 

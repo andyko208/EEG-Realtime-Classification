@@ -1,68 +1,71 @@
-# Muse EEG classification for Minecraft
+# EEG Realtime Classification
 
-This repository classifies Muse recordings into wandering, mining, and building. The same feature extractor serves training, recorded replay, and live classification. A replay logs one decision per complete five-second batch and exits at the end of the recording.
+A GRU neural network classified **wandering, mining, and building** from four channels of Muse EEG with **87.9% validation accuracy**. The trained model also powers a live classifier that reports a player's activity every five seconds.
 
-## Replay a recording
+## What the model learned
 
-From the repository root, create and activate a Python 3.10 virtual environment. The measured environment is macOS arm64 with Python 3.10.0. The command below pins the reference NumPy and SciPy versions across platforms. On macOS arm64, use `requirements/requirements-macos-arm64.txt` for the full reference lock. CI also defines replay checks for Linux, Windows, and Python 3.11.
+The final model correctly classified **684 of 778 (87.9%) validation examples**. It recognized wandering most consistently (243 of 270 examples). Its most frequent mistake was predicting building when the player was mining (28 examples).
+
+![Confusion matrix. Rows are recorded activities and columns are predictions, both ordered wandering, mining, building. Row counts: 243, 12, 15; 4, 227, 28; 13, 22, 214.](results/gru-validation.png)
+
+Each example is a window of EEG features. The original notebook reserved a random 30% of windows for validation (seed 123). The same player could contribute windows to both training and validation.
+
+## Set up the environment
+
+From the repository root, create and activate a Python 3.10 virtual environment. Choose the commands for your shell.
+
+**macOS or Linux**
+
+```sh
+python3.10 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Then install the classifier with its model dependencies.
 
 ```sh
 python -m pip install -c requirements/replay-constraints.txt ".[model]"
+```
+
+## Classify a saved EEG recording
+
+The command below reads a bundled EEG recording and prints one activity prediction per complete five-second interval. This building session produces 11 predictions. The first is `building`. You can substitute another recording from the same dataset after `--replay`.
+
+```sh
 eeg-replay --replay dataset/raw_dataset/minecraft-state-final/subjecta-building-1.csv --model saved_models/final-gru_1024_dense_256_200.h5
 ```
 
-Expect 11 batches, 88 row predictions, and 58 skipped samples in the incomplete final batch. The first two decisions are building. Once installed, the commands also work from another directory with explicit recording and model paths. The checked-in weights and datasets live in the checkout.
+## Train a model
 
-The seven bundled Keras H5 models use the model profile. For the original XGBoost classifier, install the `xgb` extra and pass `--model saved_models/xgb.joblib`. On the tested Mac, building XGBoost 1.4.2 with modern CMake required `CMAKE_POLICY_VERSION_MINIMUM=3.5 python -m pip install ".[xgb]"`.
-
-## Extract features and train
+This command trains a GRU on the bundled recordings, keeps each player in a single data split, and saves the model and validation results to a new output directory.
 
 ```sh
-eeg-extract dataset/raw_dataset/minecraft-state-final outputs/features
-eeg-train dataset/raw_dataset/minecraft-state-final outputs/gru --model gru --group-by subject --seed 123
-eeg-replay --replay dataset/raw_dataset/minecraft-state-final/subjecta-mining-1.csv --model outputs/gru/model.keras
+eeg-train dataset/raw_dataset/minecraft-state-final outputs/gru --group-by subject --seed 123
 ```
 
-Use a new output directory for each export or training run. Extraction writes `matrix.csv` and `rows.json`, with the source recording, subject, and window start for each row. It selects TP9, AF7, AF8, and TP10 by name. A base install (`python -m pip install .`) suffices for extraction.
+## Live Minecraft controls
 
-Training splits whole subjects before windowing. The run directory contains the model, ordered features and classes, split membership, environment, input hashes, and validation metrics. Choose `--model lstm` for the historical LSTM architecture or `--group-by recording` for a recording-level evaluation. For labeled stationary recordings, `--classes 4` requires sufficient independent groups for all four classes. The original notebooks and UTF-16 requirements remain available for historical experiments.
-
-## Live acquisition and Minecraft controls
-
-Start a named EEG outlet using your Muse setup, then install the live profile and run the classifier. The inlet requires liblsl. The existing vendored MuseLSL tools and BlueMuse acquisition workflow remain available in the checkout. On Windows the live adapter attempts to open BlueMuse when the default EEG outlet is missing. Start streaming in BlueMuse and rerun the command.
+With a Muse EEG stream running, the live classifier prints predicted activities. On Windows, optional game controls translate wandering into movement, mining into a held left click, and building into backward movement while placing blocks.
 
 ```sh
 python -m pip install ".[model,live]"
 eeg-replay --live --model saved_models/final-gru_1024_dense_256_200.h5
 ```
 
-Use `--stream-name NAME` when multiple outlets are visible. Logging is the default on all platforms. On Windows, install `.[windows]` and select `--actuator directinput` to send game inputs to the focused application. Inputs run synchronously. Physical headset timing and game input have yet to be measured.
+To enable game input on Windows, run `python -m pip install ".[windows]"` and add `--actuator directinput` to the live command.
 
-| State | Enabled Windows action |
+## Resources
+
+| Topic | Links |
 | --- | --- |
-| Wandering | Move forward with turns and lateral movement |
-| Mining | Aim down and hold the left mouse button |
-| Building | Select slot 1, move backward, and hold the right mouse button |
-| Stationary | Wait, when produced by a four-class model |
-| Undetermined | No input |
-
-## Code and verification
-
-Follow a decision from `eeg_bci/stream/` through `features/matrix.py`, `models/`, and `pipeline.py` to `actuation/`. Dataset assembly and grouped training live in `dataset.py` and `training.py`. The root-level legacy Python entry points delegate to the package.
-
-```sh
-python -m unittest discover -s tests -v
-python scripts/evaluate_replay.py dataset/raw_dataset/minecraft-state-final saved_models/final-gru_1024_dense_256_200.h5 replay-results.json
-```
-
-The original project observed that stabilized EEG can yield persistent single-state predictions.
-
-## Project background
-
-![BCI processing steps](bci_steps.png)
-
-- [Mental-state classification study](https://www.researchgate.net/publication/328615252_A_Study_on_Mental_State_Classification_using_EEG-based_Brain-Machine_Interface)
-- [EEG classification research](https://link.springer.com/chapter/10.1007%2F978-3-030-29933-0_37)
-- [Original EEG feature generation](https://github.com/jordan-bird/eeg-feature-generation)
-
-Project contact: peanut61313@gmail.com
+| Experiments | [Experiment notebook](research/EEG_Progress.ipynb) · [GRU training notebook](research/trainings/train_gru.ipynb) · [Final model notes](saved_models/_description.txt) · [Unseen-player evaluation](results/two-subject-gru-replay.json) |
+| Implementation | [Classifier code](eeg_bci/pipeline.py) · [BCI processing diagram](research/bci_steps.png) · [Minecraft controls](eeg_bci/actuation/__init__.py) |
+| Recordings | [Example EEG files](dataset/raw_dataset/minecraft-state-final/) · [Headset setup](research/muse_setup/) |
+| Research references | [Feature extraction source](https://github.com/jordan-bird/eeg-feature-generation) · [Related study](https://www.researchgate.net/publication/328615252_A_Study_on_Mental_State_Classification_using_EEG-based_Brain-Machine_Interface) · [Further reading](https://link.springer.com/chapter/10.1007%2F978-3-030-29933-0_37) |
