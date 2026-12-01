@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eeg-minecraft-bci"
+version = "0.1.0"
+description = "Extract Muse EEG features and replay Minecraft state classifiers"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = ["numpy>=1.23.5,<2", "scipy>=1.10,<1.12"]
+
+[project.optional-dependencies]
+model = ["tensorflow==2.15.1"]
+xgb = ["xgboost==1.4.2", "scikit-learn==1.5.2", "joblib==1.6.0"]
+live = ["pylsl>=1.16,<2"]
+windows = ["PyDirectInput==1.0.4; sys_platform == 'win32'"]
+
+[project.scripts]
+eeg-replay = "eeg_bci.pipeline:main"
+eeg-extract = "eeg_bci.dataset:main"
+eeg-train = "eeg_bci.training:main"
+
+[tool.setuptools.packages.find]
+include = ["eeg_bci*"]
+
