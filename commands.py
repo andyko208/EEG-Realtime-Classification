@@ -1,96 +1,37 @@
-import pydirectinput
-
-import random
-import time
-import winsound
-import sys
+"""Compatibility functions for the original Windows Minecraft controls."""
+from eeg_bci.actuation import DirectInput
 
 
 def curr_cur():
-    print('Current cursor x: {} y: {}'.format(pydirectinput.position()[0], pydirectinput.position()[1]))
+    print("Current cursor x: {} y: {}".format(*DirectInput().device.position()))
 
-def wandering(dur=5):
 
-    moves = ('a', 'd', 'space')
-    turns = (150, -150)
-    t_init = time.time()
-    dur = 10
-    while (time.time() - t_init) < dur:
-        pydirectinput.keyDown('w')
-        move_var = random.choice(moves)
-        x = int(pydirectinput.position()[0])
-        y = int(pydirectinput.position()[1])
-        turn_var = int(random.choice(turns))
-        pydirectinput.moveTo(x+turn_var, y)
-        pydirectinput.press(move_var)
+def wandering(dur=10):
+    DirectInput()(0, dur)
 
-    pydirectinput.keyUp('w')
 
 def mining(dur=5):
+    DirectInput()(1, dur)
 
-    x = int(pydirectinput.position()[0])
-    y = int(pydirectinput.size()[1])
-
-    # tilt down to point direction towards ground
-    pydirectinput.moveTo(x, y)
-
-    # start mining
-    pydirectinput.mouseDown(button='left')
-    time.sleep(dur)
-    pydirectinput.mouseUp(button='left')
 
 def building(dur=5):
-    pydirectinput.keyDown('1')
-    pydirectinput.keyDown('s')
-    pydirectinput.mouseDown(button='right')
-    time.sleep(dur)
-    pydirectinput.keyUp('s')
-    pydirectinput.mouseUp(button='right')
+    DirectInput()(2, dur)
+
 
 def stationary(dur=5):
-    # Keeps at stationary position and don't do anything
-    time.sleep(dur)
-    
+    DirectInput()(3, dur)
+
 
 def main():
-    
-    """ Alt-tab to switch to Minecraft tab after executing the program """
-    duration = 1000  # milliseconds
-    freq = 440  # Hz
+    import time
+    import winsound
 
-    # delay needed for switching tabs
     time.sleep(2)
-    winsound.Beep(freq, duration)
-
-    x_size = int(pydirectinput.size()[0])
-    y_size = int(pydirectinput.size()[1])
-    print('Size of the window: {}'.format(pydirectinput.size()))
-    
-    x = int(pydirectinput.position()[0])
-    y = int(pydirectinput.position()[1])
+    winsound.Beep(440, 1000)
+    print(f"Size of the window: {DirectInput().device.size()}")
     curr_cur()
+    winsound.Beep(440, 1000)
 
-    """ Run any functions to activate movements in Minecraft"""
-    
-    # wandering()
-    # mining()
-    # building()
-    # stationary
 
-    # To determine if program finished executing
-    winsound.Beep(freq, duration)
-
-    
-
-    """ real-time cursor coordinates """
-    # def coords():
-    # print('Press Ctrl-C to quit.')
-    # try:
-    #     while True:
-    #         x, y = pydirectinput.position()
-    #         positionStr = 'X: ' + str(x).rjust(4) + ' Y: ' + str(y).rjust(4)
-    #         print(positionStr, end='')
-    #         print('\b' * len(positionStr), end='', flush=True)
-    # except KeyboardInterrupt:
-    #     print('\n')
-
+if __name__ == "__main__":
+    main()

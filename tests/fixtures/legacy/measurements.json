@@ -1,0 +1,84 @@
+{
+  "revision": "843538e9c44b5a19e14dc166d618c139c3395de0",
+  "python": "3.10.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "versions": {
+    "tensorflow": "2.15.1",
+    "keras": "2.15.0",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "h5py": "3.16.0"
+  },
+  "sha256": {
+    "dataset/raw_dataset/minecraft-state-final/subjecta-building-1.csv": "df76be6da34126f5021d7ed7171f0d125a9c7b07d4e9a96be4e7de6051046e62",
+    "saved_models/final-gru_1024_dense_256_200.h5": "5a76e1e78c6b250d6db3a712f6016d2545f64d2bed4f3e828013c7a997ff4f8a",
+    "dataset/training_dataset/minecraft-state-final.csv": "f99696503fd99a2d3fbb7d1235ce955e8fa22cbf83a515b0e48b5b6fd708b051"
+  },
+  "samples": 14136,
+  "duration_seconds": 55.2279999256134,
+  "batches": [
+    {
+      "samples": 1281,
+      "rows": 8,
+      "decision": 2,
+      "carry": [
+        2,
+        2
+      ]
+    },
+    {
+      "samples": 1277,
+      "rows": 8,
+      "decision": 2,
+      "carry": [
+        2,
+        2
+      ]
+    }
+  ],
+  "model_input": [
+    null,
+    988
+  ],
+  "model_output": [
+    null,
+    3
+  ],
+  "live_header_count": 987,
+  "feature_count": 988,
+  "short_input": {
+    "0.5": "UnboundLocalError",
+    "1.5": "AxisError"
+  },
+  "batch_cli_output_including_label": [
+    8,
+    736
+  ],
+  "filter_probes": {
+    "four_at_threshold": [
+      4,
+      [
+        1,
+        1
+      ]
+    ],
+    "five_at_threshold": [
+      1,
+      [
+        1,
+        1
+      ]
+    ],
+    "five_below_threshold": [
+      4,
+      []
+    ],
+    "carry_two_then_three": [
+      1,
+      [
+        1,
+        1
+      ]
+    ]
+  }
+}
