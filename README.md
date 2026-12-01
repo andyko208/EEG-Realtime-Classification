@@ -4,10 +4,10 @@ This repository classifies Muse recordings into wandering, mining, and building.
 
 ## Replay a recording
 
-From the repository root, create and activate a Python 3.10 virtual environment. The measured environment is macOS arm64 with Python 3.10.0. The dependency constraints below reproduce its numerical stack. CI also defines replay checks for Linux, Windows, and Python 3.11.
+From the repository root, create and activate a Python 3.10 virtual environment. The measured environment is macOS arm64 with Python 3.10.0. The command below pins the reference NumPy and SciPy versions across platforms. On macOS arm64, use `requirements/requirements-macos-arm64.txt` for the full reference lock. CI also defines replay checks for Linux, Windows, and Python 3.11.
 
 ```sh
-python -m pip install -c requirements/requirements-macos-arm64.txt ".[model]"
+python -m pip install -c requirements/replay-constraints.txt ".[model]"
 eeg-replay --replay dataset/raw_dataset/minecraft-state-final/subjecta-building-1.csv --model saved_models/final-gru_1024_dense_256_200.h5
 ```
 

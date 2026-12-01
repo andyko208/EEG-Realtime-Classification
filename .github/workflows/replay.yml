@@ -14,5 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install ".[model]" -c requirements/requirements-macos-arm64.txt
+      - name: Install replay dependencies
+        env:
+          REPLAY_CONSTRAINTS: ${{ runner.os == 'macOS' && runner.arch == 'ARM64' && 'requirements/requirements-macos-arm64.txt' || 'requirements/replay-constraints.txt' }}
+        run: python -m pip install ".[model]" -c "${{ env.REPLAY_CONSTRAINTS }}"
       - run: python -m unittest discover -s tests -v
