@@ -146,7 +146,7 @@ def train(directory, output, *, model="gru", group_by="subject", seed=123,
         write_json(run / "split.json", split)
         versions = {dist.metadata["Name"]: dist.version for dist in metadata.distributions()}
         environment_hash = hashlib.sha256(json.dumps(versions, sort_keys=True).encode()).hexdigest()
-        metrics = {"validation_accuracy": float(np.mean(predictions == vy)),
+        metrics = {"test_accuracy": float(np.mean(predictions == vy)),
                    "correct": int(np.sum(predictions == vy)), "total": len(vy),
                    "confusion_true_by_predicted": confusion.tolist(),
                    "reload_max_abs_difference": float(np.max(np.abs(restored - probabilities)))}

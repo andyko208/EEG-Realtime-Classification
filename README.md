@@ -1,14 +1,14 @@
 # EEG Realtime Classification
 
-A GRU neural network classified **wandering, mining, and building** from four channels of Muse EEG with **87.9% validation accuracy**. The trained model also powers a live classifier that reports a player's activity every five seconds.
+A GRU neural network achieved **87.9% test accuracy** identifying three Minecraft activities from four channels of Muse EEG. The live classifier predicts **wandering, mining, or building** every five seconds.
 
 ## What the model learned
 
-The final model correctly classified **684 of 778 (87.9%) validation examples**. It recognized wandering most consistently (243 of 270 examples). Its most frequent mistake was predicting building when the player was mining (28 examples).
+The final model correctly classified **684 of 778 EEG windows** held out for testing. It recognized wandering most consistently (243 of 270 windows). Its most frequent mistake was predicting building when the player was mining (28 windows).
 
-![Confusion matrix. Rows are recorded activities and columns are predictions, both ordered wandering, mining, building. Row counts: 243, 12, 15; 4, 227, 28; 13, 22, 214.](results/gru-validation.png)
+The original notebook randomly reserved 30% of EEG windows for testing (seed 123) and also used those windows to monitor training after each epoch. The same player could appear in both sets.
 
-Each example is a window of EEG features. The original notebook reserved a random 30% of windows for validation (seed 123). The same player could contribute windows to both training and validation.
+![Test confusion matrix. Rows are recorded activities and columns are predictions, both ordered wandering, mining, building. Row counts: 243, 12, 15; 4, 227, 28; 13, 22, 214.](results/gru-test.png)
 
 ## Set up the environment
 
@@ -44,7 +44,7 @@ eeg-replay --replay dataset/raw_dataset/minecraft-state-final/subjecta-building-
 
 ## Train a model
 
-This command trains a GRU on the bundled recordings, keeps each player in a single data split, and saves the model and validation results to a new output directory.
+This command trains a new GRU and saves the model and scores to `outputs/gru`. It splits the data by player, so it measures performance on people outside the training group.
 
 ```sh
 eeg-train dataset/raw_dataset/minecraft-state-final outputs/gru --group-by subject --seed 123

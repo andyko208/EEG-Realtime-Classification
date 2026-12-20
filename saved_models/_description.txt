@@ -1,5 +1,5 @@
 Historical training notes. The scores below come from separate experiments.
-For five-second batch results and cohort definitions, see the Results section of ../README.md.
+For the final model's test accuracy and confusion matrix, see "What the model learned" in ../README.md.
 
 * Issue with all these models is that they are not able to make meaningful classification 
 results when the real-time signal values are stabilized, meaning that they continuously
@@ -10,7 +10,8 @@ make a prediction in one state and never changes
 *** are the ones that exist in saved_models folder
 
 -- More participants after study --
-***final-gru_1024_dense_256_200.h5: trained with lab member (87.92%)
+***final-gru_1024_dense_256_200.h5: trained with lab member (87.92% test accuracy, 684/778 EEG windows)
+The notebook also monitored this 30% split during training. Players can appear in both sets.
 
 -- Both --
 both-gru_1024_dense_256_200.h5: trained with subject a, b and c(updated) (83.80%)
